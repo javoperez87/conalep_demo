@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONALEP - Colegio Nacional de Educación Profesional Técnica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-symbol">
+                    <span class="logo-c">C</span>
+                </div>
+                <div class="logo-text">
+                    <h1>CONALEP</h1>
+                    <p>Educación Profesional Técnica</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#planteles" class="nav-link">Planteles</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="animated-gradient"></div>
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <h2 class="hero-title">
+                <span class="title-line">Formando</span>
+                <span class="title-line highlight">Profesionales</span>
+                <span class="title-line">del Futuro</span>
+            </h2>
+            <p class="hero-subtitle">Educación técnica de excelencia en todo México</p>
+            <button class="cta-button" onclick="scrollToMap()">
+                Explora nuestros planteles
+                <span class="button-arrow">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Interactive Section -->
+    <section class="map-section" id="planteles">
+        <div class="section-header">
+            <h2 class="section-title">Encuentra tu CONALEP</h2>
+            <p class="section-description">Contamos con planteles en toda la República Mexicana</p>
+        </div>
+
+        <div class="interactive-container">
+            <!-- Map Container -->
+            <div class="map-container">
+                <div class="map-wrapper" id="mapWrapper">
+                    <svg class="americas-map" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg">
+                        <!-- América del Norte -->
+                        <g id="north-america" class="continent-group">
+                            <!-- Canadá simplificado -->
+                            <path class="country" d="M 200 50 L 600 50 L 650 100 L 600 150 L 200 150 L 150 100 Z" fill="#e8f4f8" opacity="0.3"/>
+                            
+                            <!-- Estados Unidos simplificado -->
+                            <path class="country" d="M 180 150 L 620 150 L 650 200 L 620 280 L 180 280 L 150 200 Z" fill="#e8f4f8" opacity="0.3"/>
+                            
+                            <!-- México - El principal -->
+                            <g id="mexico-group">
+                                <path id="mexico" class="country mexico-highlight" 
+                                      d="M 200 280 L 600 280 L 620 300 L 600 350 L 550 380 L 500 390 L 450 380 L 400 390 L 350 380 L 300 390 L 250 380 L 200 350 L 180 300 Z" 
+                                      fill="#1e88e5" stroke="#0d47a1" stroke-width="2"/>
+                                <!-- Punto pulsante en México -->
+                                <circle class="pulse-dot" cx="400" cy="335" r="8" fill="#ff6b6b"/>
+                                <circle class="pulse-ring" cx="400" cy="335" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+                            </g>
+                        </g>
+
+                        <!-- América Central -->
+                        <path class="country" d="M 350 390 L 450 390 L 440 420 L 430 440 L 410 450 L 390 440 L 370 420 L 360 400 Z" 
+                              fill="#d4e6f1" opacity="0.4"/>
+
+                        <!-- América del Sur -->
+                        <g id="south-america" class="continent-group">
+                            <!-- Contorno simplificado de Sudamérica -->
+                            <path class="country" d="M 390 450 L 430 450 L 460 500 L 480 580 L 490 650 L 480 720 L 450 780 L 400 800 L 350 780 L 320 720 L 310 650 L 320 580 L 340 500 L 370 450 Z" 
+                                  fill="#d4e6f1" opacity="0.4"/>
+                        </g>
+
+                        <!-- Etiquetas -->
+                        <text x="400" y="335" text-anchor="middle" class="country-label mexico-label" font-size="24" font-weight="bold" fill="#fff">MÉXICO</text>
+                        <text x="400" y="355" text-anchor="middle" class="country-sublabel" font-size="14" fill="#fff" opacity="0.9">Red Nacional CONALEP</text>
+                    </svg>
+                </div>
+                <div class="map-decorations">
+                    <div class="decoration-line line-1"></div>
+                    <div class="decoration-line line-2"></div>
+                    <div class="decoration-line line-3"></div>
+                </div>
+            </div>
+
+            <!-- Selector de Planteles -->
+            <div class="selector-container">
+                <div class="selector-card">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="selector-title">Selecciona un Plantel</h3>
+                    <p class="selector-description">Elige tu estado y plantel para conocer más información</p>
+                    
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar plantel...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select id="plantelSelector" class="plantel-select">
+                            <option value="">-- Selecciona un Plantel --</option>
+                            
+                            <optgroup label="🏛️ Aguascalientes">
+                                <option value="planteles/aguascalientes/aguascalientes-i.html">CONALEP Aguascalientes I</option>
+                                <option value="planteles/aguascalientes/aguascalientes-ii.html">CONALEP Aguascalientes II</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌵 Baja California">
+                                <option value="planteles/bajacalifornia/mexicali.html">CONALEP Mexicali</option>
+                                <option value="planteles/bajacalifornia/tijuana-i.html">CONALEP Tijuana I</option>
+                                <option value="planteles/bajacalifornia/tijuana-ii.html">CONALEP Tijuana II</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏖️ Baja California Sur">
+                                <option value="planteles/bajacaliforniasur/la-paz.html">CONALEP La Paz</option>
+                                <option value="planteles/bajacaliforniasur/los-cabos.html">CONALEP Los Cabos</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎭 Campeche">
+                                <option value="planteles/campeche/campeche-i.html">CONALEP Campeche I</option>
+                                <option value="planteles/campeche/campeche-ii.html">CONALEP Campeche II</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏺 Chiapas">
+                                <option value="planteles/chiapas/tuxtla-gutierrez-i.html">CONALEP Tuxtla Gutiérrez I</option>
+                                <option value="planteles/chiapas/tapachula.html">CONALEP Tapachula</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌮 Chihuahua">
+                                <option value="planteles/chihuahua/chihuahua-i.html">CONALEP Chihuahua I</option>
+                                <option value="planteles/chihuahua/cd-juarez-i.html">CONALEP Cd. Juárez I</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏙️ Ciudad de México">
+                                <option value="planteles/cdmx/iztapalapa-i.html">CONALEP Iztapalapa I</option>
+                                <option value="planteles/cdmx/gustavo-a-madero.html">CONALEP Gustavo A. Madero</option>
+                                <option value="planteles/cdmx/tlalpan.html">CONALEP Tlalpan</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌄 Coahuila">
+                                <option value="planteles/coahuila/saltillo.html">CONALEP Saltillo</option>
+                                <option value="planteles/coahuila/torreon.html">CONALEP Torreón</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌺 Colima">
+                                <option value="planteles/colima/colima-i.html">CONALEP Colima I</option>
+                                <option value="planteles/colima/manzanillo.html">CONALEP Manzanillo</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎪 Durango">
+                                <option value="planteles/durango/durango-i.html">CONALEP Durango I</option>
+                                <option value="planteles/durango/gomez-palacio.html">CONALEP Gómez Palacio</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎨 Guanajuato">
+                                <option value="planteles/guanajuato/leon-i.html">CONALEP León I</option>
+                                <option value="planteles/guanajuato/irapuato.html">CONALEP Irapuato</option>
+                                <option value="planteles/guanajuato/celaya.html">CONALEP Celaya</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌴 Guerrero">
+                                <option value="planteles/guerrero/acapulco-i.html">CONALEP Acapulco I</option>
+                                <option value="planteles/guerrero/chilpancingo.html">CONALEP Chilpancingo</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏔️ Hidalgo">
+                                <option value="planteles/hidalgo/pachuca-i.html">CONALEP Pachuca I</option>
+                                <option value="planteles/hidalgo/tula.html">CONALEP Tula</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎵 Jalisco">
+                                <option value="planteles/jalisco/guadalajara-i.html">CONALEP Guadalajara I</option>
+                                <option value="planteles/jalisco/zapopan.html">CONALEP Zapopan</option>
+                                <option value="planteles/jalisco/puerto-vallarta.html">CONALEP Puerto Vallarta</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏛️ Estado de México">
+                                <option value="planteles/edomex/ecatepec-i.html">CONALEP Ecatepec I</option>
+                                <option value="planteles/edomex/naucalpan.html">CONALEP Naucalpan</option>
+                                <option value="planteles/edomex/toluca.html">CONALEP Toluca</option>
+                            </optgroup>
+                            
+                            <optgroup label="🦋 Michoacán">
+                                <option value="planteles/michoacan/morelia-i.html">CONALEP Morelia I</option>
+                                <option value="planteles/michoacan/uruapan.html">CONALEP Uruapan</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌸 Morelos">
+                                <option value="planteles/morelos/cuernavaca.html">CONALEP Cuernavaca</option>
+                                <option value="planteles/morelos/cuautla.html">CONALEP Cuautla</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏝️ Nayarit">
+                                <option value="planteles/nayarit/tepic.html">CONALEP Tepic</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌄 Nuevo León">
+                                <option value="planteles/nuevoleon/monterrey-i.html">CONALEP Monterrey I</option>
+                                <option value="planteles/nuevoleon/san-nicolas.html">CONALEP San Nicolás</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎭 Oaxaca">
+                                <option value="planteles/oaxaca/oaxaca-i.html">CONALEP Oaxaca I</option>
+                                <option value="planteles/oaxaca/salina-cruz.html">CONALEP Salina Cruz</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌮 Puebla">
+                                <option value="planteles/puebla/puebla-i.html">CONALEP Puebla I</option>
+                                <option value="planteles/puebla/puebla-ii.html">CONALEP Puebla II</option>
+                                <option value="planteles/puebla/tehuacan.html">CONALEP Tehuacán</option>
+                                <option value="planteles/puebla/atlixco.html">CONALEP Atlixco</option>
+                                <option value="planteles/puebla/cholula.html">CONALEP San Pedro Cholula</option>
+                                <option value="planteles/puebla/teziutlan.html">CONALEP Teziutlán</option>
+                                <option value="planteles/puebla/izucar.html">CONALEP Izúcar de Matamoros</option>
+                                <option value="planteles/puebla/texmelucan.html">CONALEP San Martín Texmelucan</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏺 Querétaro">
+                                <option value="planteles/queretaro/queretaro-i.html">CONALEP Querétaro I</option>
+                                <option value="planteles/queretaro/san-juan-del-rio.html">CONALEP San Juan del Río</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌴 Quintana Roo">
+                                <option value="planteles/quintanaroo/cancun-i.html">CONALEP Cancún I</option>
+                                <option value="planteles/quintanaroo/playa-del-carmen.html">CONALEP Playa del Carmen</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌵 San Luis Potosí">
+                                <option value="planteles/sanluispotosi/san-luis-potosi-i.html">CONALEP San Luis Potosí I</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌊 Sinaloa">
+                                <option value="planteles/sinaloa/culiacan.html">CONALEP Culiacán</option>
+                                <option value="planteles/sinaloa/mazatlan.html">CONALEP Mazatlán</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏜️ Sonora">
+                                <option value="planteles/sonora/hermosillo.html">CONALEP Hermosillo</option>
+                                <option value="planteles/sonora/nogales.html">CONALEP Nogales</option>
+                            </optgroup>
+                            
+                            <optgroup label="🎪 Tabasco">
+                                <option value="planteles/tabasco/villahermosa-i.html">CONALEP Villahermosa I</option>
+                            </optgroup>
+                            
+                            <optgroup label="🌮 Tamaulipas">
+                                <option value="planteles/tamaulipas/reynosa.html">CONALEP Reynosa</option>
+                                <option value="planteles/tamaulipas/matamoros.html">CONALEP Matamoros</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏛️ Tlaxcala">
+                                <option value="planteles/tlaxcala/tlaxcala.html">CONALEP Tlaxcala</option>
+                            </optgroup>
+                            
+                            <optgroup label="☕ Veracruz">
+                                <option value="planteles/veracruz/veracruz-i.html">CONALEP Veracruz I</option>
+                                <option value="planteles/veracruz/xalapa.html">CONALEP Xalapa</option>
+                            </optgroup>
+                            
+                            <optgroup label="🏺 Yucatán">
+                                <option value="planteles/yucatan/merida-i.html">CONALEP Mérida I</option>
+                                <option value="planteles/yucatan/merida-i.htmli">CONALEP Mérida II</option>
+                            </optgroup>
+                            
+                            <optgroup label="⛏️ Zacatecas">
+                                <option value="planteles/zacatecas/zacatecas.html">CONALEP Zacatecas</option>
+                            </optgroup>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+
+                    <button class="visit-button" id="visitButton" disabled>
+                        <span class="button-text">Visitar Plantel</span>
+                        <span class="button-icon">→</span>
+                    </button>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">308</div>
+                            <div class="stat-label">Planteles</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">32</div>
+                            <div class="stat-label">Estados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">300K+</div>
+                            <div class="stat-label">Estudiantes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CONALEP</h3>
+                <p>Formando profesionales técnicos de excelencia desde 1978</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <a href="#">Acerca de</a>
+                <a href="#">Carreras</a>
+                <a href="#">Admisiones</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>📞 800-266-2537</p>
+                <p>📧 info@conalep.edu.mx</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CONALEP - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
